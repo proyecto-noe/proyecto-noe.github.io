@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto NOE · Armonización de datos clínicos en apnea del sueño</title>
+<meta name="description" content="Proyecto NOE: integración y armonización de bases de datos clínicas y epidemiológicas de apnea del sueño de la Red Española de Sueño.">
+<style>
+:root{--osc:#12343B;--ver:#1B7F79;--cla:#E3F2EF;--fon:#f5fbfa;--tex:#1f2933;--gri:#52606d;--lin:#d6e6e3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--tex);line-height:1.6;background:#fff}
+a{color:var(--ver)}
+.cont{max-width:1100px;margin:0 auto;padding:0 24px}
+/* barra */
+nav{position:sticky;top:0;z-index:10;background:rgba(18,52,59,.96);backdrop-filter:blur(6px)}
+nav .cont{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-weight:800;font-size:22px;letter-spacing:3px;color:#fff;text-decoration:none}
+.logo span{color:#7fd1c4}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{color:#d4ebe7;text-decoration:none;font-size:14.5px}
+nav ul a:hover{color:#fff}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;transition:.15s}
+.btn-p{background:#fff;color:var(--osc)}
+.btn-p:hover{background:var(--cla)}
+.btn-s{border:2px solid #7fd1c4;color:#fff}
+.btn-s:hover{background:rgba(255,255,255,.08)}
+.btn-v{background:var(--ver);color:#fff}
+.btn-v:hover{background:var(--osc)}
+nav .btn{padding:8px 16px;font-size:14px}
+/* portada */
+.hero{color:#fff;padding:110px 0 120px;min-height:640px;position:relative;
+  background:linear-gradient(90deg,rgba(7,39,43,.94) 0%,rgba(7,39,43,.8) 28%,rgba(7,39,43,.45) 46%,rgba(7,39,43,0) 62%),
+  url(arca.jpg) 85% center/cover no-repeat #12343B}
+.hero .cont>*{max-width:540px!important;text-shadow:0 1px 8px rgba(7,39,43,.55)}
+.hero .acc{text-shadow:none}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:84px;letter-spacing:10px;margin:0;line-height:1}
+.hero .sub{font-size:26px;margin:14px 0 18px;color:#e6f5f2;font-weight:300;max-width:720px}
+.hero p{color:#cfe7e2;max-width:660px;font-size:17px;margin:0 0 32px}
+.hero .acc{display:flex;gap:14px;flex-wrap:wrap}
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-44px;position:relative;z-index:2}
+.cifra{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(18,52,59,.12);text-align:center}
+.cifra b{display:block;font-size:34px;color:var(--ver);line-height:1.1}
+.cifra span{color:var(--gri);font-size:14px}
+/* secciones */
+section{padding:76px 0}
+section.alt{background:var(--fon)}
+h2{font-size:32px;color:var(--osc);margin:0 0 10px}
+.intro{color:var(--gri);font-size:17px;max-width:760px;margin:0 0 36px}
+.rejilla{display:grid;gap:20px}
+.r3{grid-template-columns:repeat(3,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+.tarjeta{background:#fff;border:1px solid var(--lin);border-radius:14px;padding:26px}
+.tarjeta h3{margin:10px 0 8px;color:var(--osc);font-size:19px}
+.tarjeta p{margin:0;color:var(--gri);font-size:15px}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--cla);display:flex;align-items:center;justify-content:center}
+.ico svg{width:24px;height:24px;stroke:var(--ver);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* bases */
+.base{background:#fff;border-radius:16px;border:1px solid var(--lin);overflow:hidden;display:grid;grid-template-columns:1.4fr 1fr}
+.base .izq{padding:30px}
+.base .der{background:var(--osc);color:#d4ebe7;padding:30px;font-size:15px}
+.base .der dt{color:#7fd1c4;font-size:12.5px;text-transform:uppercase;letter-spacing:1px;margin-top:14px}
+.base .der dt:first-child{margin-top:0}
+.base .der dd{margin:2px 0 0;color:#fff}
+.etq{display:inline-block;background:var(--cla);color:var(--osc);border-radius:20px;padding:3px 12px;font-size:13px;margin:0 6px 6px 0}
+.base h3{font-size:28px;margin:0 0 4px;color:var(--osc);letter-spacing:1px}
+.base .nombre{color:var(--gri);font-size:14.5px;margin:0 0 16px;font-style:italic}
+.base p{color:var(--tex);font-size:15.5px}
+.prox{margin-top:20px;border:2px dashed var(--lin);border-radius:14px;padding:20px 24px;color:var(--gri);font-size:15px}
+/* pasos */
+.paso{position:relative;padding-top:8px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--ver);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:18px}
+/* acceso */
+.cta{background:linear-gradient(135deg,#12343B 0%,#1B7F79 100%);color:#fff;border-radius:20px;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:#d4ebe7;margin:0 0 14px}
+.cta ol{margin:0;padding-left:20px;color:#e6f5f2}
+.cta li{margin-bottom:8px}
+.cta .der{text-align:center}
+.cta small{display:block;color:#a9d4cd;margin-top:14px;font-size:13px}
+footer{background:var(--osc);color:#a9d4cd;padding:30px 0;font-size:14px}
+footer .cont{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+  .hero{background:linear-gradient(rgba(7,39,43,.78),rgba(7,39,43,.78)),url(arca.jpg) 70% center/cover no-repeat;min-height:0}
+  nav ul{display:none}
+  .hero h1{font-size:56px}
+  .hero .sub{font-size:21px}
+  .cifras,.r4{grid-template-columns:repeat(2,1fr)}
+  .r3,.base,.cta{grid-template-columns:1fr}
+  .cta{padding:32px}
+}
+.lema{font-size:15px;color:#a9d4cd;font-style:italic;margin:-6px 0 22px;max-width:760px}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.ficha div{background:#fff;border-left:4px solid var(--ver);border-radius:8px;padding:14px 18px;box-shadow:0 2px 10px rgba(18,52,59,.06)}
+.ficha dt{font-size:12.5px;color:var(--gri);text-transform:uppercase;letter-spacing:1px}
+.ficha dd{margin:2px 0 0;font-weight:600;color:var(--osc)}
+.texto{max-width:820px;font-size:16.5px}
+.texto p{margin:0 0 16px}
+.hip{background:var(--cla);border-radius:14px;padding:24px 28px;margin-top:26px;max-width:820px;color:var(--osc);font-size:16.5px}
+.hip b{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--ver);margin-bottom:6px}
+.obj{display:flex;gap:16px;align-items:flex-start}
+.obj .num{flex:0 0 40px}
+.obj p{margin:6px 0 0;color:var(--tex);font-size:15.5px}
+.cohortes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.coh{background:#fff;border:1px solid var(--lin);border-radius:12px;padding:16px;text-align:center;font-weight:600;color:var(--osc)}
+.coh span{display:block;font-weight:400;font-size:12.5px;color:var(--gri);margin-top:2px}
+.tarjeta .num{margin-bottom:4px}
+.bib{columns:2;column-gap:40px;font-size:14.5px;color:var(--gri);padding-left:20px;margin:0}
+.bib li{margin-bottom:8px;break-inside:avoid}
+.hero .sub{font-family:Georgia,'Times New Roman',serif;font-size:23px;color:#fff}
+.hero .lema{color:#A1E7DD}
+@media (max-width:900px){.ficha,.r2{grid-template-columns:1fr!important}.cohortes{grid-template-columns:repeat(2,1fr)}.bib{columns:1}}
+.contactos{display:grid;gap:10px;margin:18px 0 14px}
+.ctc{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(161,231,221,.45);border-radius:12px;padding:12px 16px;color:#fff;text-decoration:none;transition:.15s}
+.ctc:hover{background:rgba(255,255,255,.2)}
+.ctc b{display:block;font-size:16px}.ctc b:after{content:" ✉";color:#A1E7DD}
+.ctc span{font-size:14px;color:#d4ebe7}
+.cta .nota{text-align:left;margin-top:4px}
+.correo{margin-top:26px;color:#a9d4cd;font-size:13.5px}
+.correo a{color:#fff;font-weight:600;font-size:16px}
+</style>
+</head>
+<body>
+
+<nav><div class="cont">
+  <a class="logo" href="#inicio">N<span>O</span>E</a>
+  <ul>
+    <li><a href="#proyecto">El proyecto</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#cohortes">Cohortes</a></li>
+    <li><a href="#plataforma">Plataforma de datos</a></li>
+    <li><a href="#acceso">Contacto</a></li>
+    <li><a href="#bibliografia">Bibliografía</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="cont">
+  <h1>NOE</h1>
+  <div class="sub">Integración de datos clínicos y epidemiológicos sobre apnea del sueño en las bases de datos de la Red Española de Sueño</div>
+  <p class="lema">Integrating Clinical and Epidemiologic Data on Sleep Apnea: A Harmonization Study in Spanish Sleep Network Databases</p>
+  <p>NOE reúne y armoniza los datos individuales de pacientes de diez cohortes españolas de apnea obstructiva del sueño
+     para identificar sus fenotipos, entender sus consecuencias y predecir la respuesta al tratamiento con CPAP.</p>
+  <div class="acc">
+    <a class="btn btn-p" href="#proyecto">Conocer el proyecto</a>
+    <a class="btn btn-s" href="https://d-cb671b4430.awsapps.com/start" target="_blank" rel="noopener">Acceso a la plataforma →</a>
+  </div>
+</div></header>
+
+<div class="cont">
+  <div class="cifras">
+    <div class="cifra"><b>10</b><span>cohortes de la Red Española de Sueño</span></div>
+    <div class="cifra"><b>8</b><span>objetivos de investigación</span></div>
+    <div class="cifra"><b>1</b><span>base ya incorporada a la plataforma</span></div>
+    <div class="cifra"><b>100&nbsp;%</b><span>de los datos alojados en España</span></div>
+  </div>
+</div>
+
+<section id="proyecto"><div class="cont">
+  <h2>El proyecto</h2>
+  <div class="texto">
+    <p>La apnea obstructiva del sueño (AOS) es el trastorno respiratorio del sueño más frecuente: afecta al menos al 10&nbsp;% de la
+       población de mediana edad y se asocia con deterioro de la calidad de vida, accidentes de tráfico, depresión, alteraciones
+       cognitivas, enfermedad cardiovascular y metabólica e incluso cáncer. Sin embargo, su presentación clínica es muy heterogénea:
+       dos pacientes con la misma gravedad en la polisomnografía pueden tener síntomas y consecuencias muy distintos, y también
+       responden de forma diferente al tratamiento.</p>
+    <p>Identificar los distintos fenotipos de la AOS es el primer paso hacia una medicina personalizada. Los grandes estudios basados
+       en datos de práctica clínica y registros complementan a los ensayos clínicos aleatorizados: incluyen pacientes que no pueden
+       aleatorizarse, reflejan mejor la población real y aprovechan la enorme cantidad de datos que generan los dispositivos de CPAP.
+       Su reto es triple: acceder a los datos con garantías éticas y de protección, asegurar su calidad y homogeneidad, y analizarlos
+       minimizando los sesgos.</p>
+  </div>
+  <div class="hip"><b>Hipótesis</b>
+    Integrar las bases de datos de pacientes con apnea del sueño permitirá identificar fenotipos específicos de la enfermedad,
+    sus consecuencias perjudiciales, las variables pronósticas y los factores que predicen la respuesta al tratamiento.</div>
+  <dl class="ficha">
+    <div><dt>Investigador principal</dt><dd>Manuel Sánchez de la Torre</dd></div>
+    <div><dt>Centro coordinador</dt><dd>IDISCAM · Universidad de Castilla-La Mancha</dd></div>
+    <div><dt>Diseño</dt><dd>Estudio retrospectivo basado en registros · metaanálisis de datos individuales</dd></div>
+  </dl>
+</div></section>
+
+<section class="alt" id="objetivos"><div class="cont">
+  <h2>Objetivos</h2>
+  <p class="intro">Mediante técnicas de análisis de datos individuales agregados de múltiples registros de pacientes, NOE explorará:</p>
+  <div class="rejilla r2" style="grid-template-columns:repeat(2,1fr)">
+    <div class="tarjeta obj"><div class="num">1</div><p>Determinar los distintos <b>fenotipos</b> de apnea del sueño y las principales variables que los definen.</p></div>
+    <div class="tarjeta obj"><div class="num">2</div><p>Caracterizar el <b>riesgo cardiovascular</b> de los pacientes con apnea del sueño y el efecto del tratamiento con CPAP.</p></div>
+    <div class="tarjeta obj"><div class="num">3</div><p>Caracterizar la <b>heterogeneidad</b> de las consecuencias fisiopatológicas según el perfil del paciente y la unidad de reclutamiento.</p></div>
+    <div class="tarjeta obj"><div class="num">4</div><p>Identificar los determinantes de la <b>adherencia a la CPAP</b> y su heterogeneidad según el perfil del paciente.</p></div>
+    <div class="tarjeta obj"><div class="num">5</div><p>Explorar la posible relación entre la <b>presión de CPAP</b> y el riesgo cardiovascular.</p></div>
+    <div class="tarjeta obj"><div class="num">6</div><p>Caracterizar las consecuencias de la apnea del sueño y el efecto del tratamiento en una gran cohorte de <b>mujeres</b>.</p></div>
+    <div class="tarjeta obj"><div class="num">7</div><p>Explorar la asociación entre la <b>edad</b> del paciente y el riesgo de complicaciones asociadas a la apnea del sueño.</p></div>
+    <div class="tarjeta obj"><div class="num">8</div><p>Explorar la relación entre los distintos <b>patrones de adherencia</b> a la CPAP y el riesgo de consecuencias perjudiciales.</p></div>
+  </div>
+</div></section>
+
+<section id="cohortes"><div class="cont">
+  <h2>Cohortes participantes</h2>
+  <p class="intro">Se incluirán las bases de datos de los siguientes estudios de la Red Española de Sueño. Un comité de dirección
+     formado por los investigadores principales de cada base guiará el proyecto.</p>
+  <div class="cohortes">
+    <div class="coh">Cohorte de Zaragoza</div>
+    <div class="coh">ISAACC</div>
+    <div class="coh">CEPECTA</div>
+    <div class="coh">HIPARCO</div>
+    <div class="coh">DINISAS</div>
+    <div class="coh">CERCAS</div>
+    <div class="coh">Cohorte de Valme<span>mujeres</span></div>
+    <div class="coh">OSA score</div>
+    <div class="coh">Elderly<span>personas mayores</span></div>
+    <div class="coh">Cáncer / melanoma</div>
+  </div>
+  <h3 style="color:var(--osc);margin:44px 0 6px;font-size:22px">Metodología</h3>
+  <div class="rejilla r4" style="margin-top:18px">
+    <div class="tarjeta"><div class="num">1</div><h3>Solicitud</h3><p>Se contacta con el IP de cada registro para que aporte los datos individuales anonimizados en formato electrónico.</p></div>
+    <div class="tarjeta"><div class="num">2</div><h3>Revisión</h3><p>Se evalúan los protocolos y la consistencia de los datos con cada IP y su gestor de datos.</p></div>
+    <div class="tarjeta"><div class="num">3</div><h3>Armonización</h3><p>Se revisan los diccionarios de cada base y se armonizan las variables entre estudios.</p></div>
+    <div class="tarjeta"><div class="num">4</div><h3>Análisis</h3><p>Metaanálisis de datos individuales sobre la base integrada, con aprobación del Comité de Ética del centro coordinador.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="plataforma"><div class="cont">
+  <h2>Plataforma de datos</h2>
+  <p class="intro">Los datos se incorporan a una base de acceso protegido, accesible solo al investigador principal del estudio.
+     La plataforma está alojada en servidores de Amazon Web Services en España.</p>
+  <div class="rejilla r3">
+    <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 0114 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <h3>Datos en España</h3><p>Almacenamiento y análisis en la región de España, con cifrado y cumplimiento del RGPD.</p></div>
+    <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+      <h3>Acceso protegido</h3><p>Usuario personal con verificación en dos pasos. Cada grupo solo accede a sus propios datos y todo acceso queda registrado.</p></div>
+    <div class="tarjeta"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+      <h3>Buscador de variables</h3><p>Permite saber qué variables contiene cada base, con su ficha descriptiva, sin mostrar datos de pacientes. Es la base del trabajo de armonización.</p></div>
+  </div>
+
+  <article class="base" style="margin-top:28px">
+    <div class="izq">
+      <span class="etq">Ya en la plataforma</span>
+      <h3>SARAH</h3>
+      <p class="nombre">Long-term Cardiovascular Outcomes in Patients with Resistant Hypertension and Obstructive Sleep Apnea with and without Treatment with CPAP</p>
+      <p>Cohorte prospectiva y multicéntrica de pacientes con hipertensión resistente confirmada con MAPA de 24&nbsp;h, reclutados en
+         10 hospitales de España, Brasil y Singapur, que estudia el efecto de la AOS y de la CPAP sobre la morbimortalidad cardiovascular.</p>
+    </div>
+    <dl class="der">
+      <dt>Registro</dt><dd>ClinicalTrials.gov NCT03002558</dd>
+      <dt>Reclutamiento</dt><dd>Abril 2016 – febrero 2022</dd>
+      <dt>Contenido</dt><dd>631 variables · visita inicial y seguimientos</dd>
+      <dt>Publicaciones</dt><dd>Arch Bronconeumol 2018 · Eur Respir J 2024</dd>
+    </dl>
+  </article>
+  <div class="prox">El resto de cohortes se incorporarán a la plataforma a medida que sus investigadores aporten los datos.</div>
+</div></section>
+
+<section id="acceso"><div class="cont">
+  <div class="cta">
+    <div>
+      <h2>Contacto</h2>
+      <p>¿Eres investigador de una de las cohortes, quieres aportar tus datos o necesitas acceso a la plataforma?
+         Escríbenos y te explicaremos paso a paso cómo preparar y subir los datos de forma segura,
+         y te enviaremos tu usuario y la guía del investigador.</p>
+      <div class="contactos">
+        <a class="ctc" href="mailto:proyectonoe.sueno@gmail.com?subject=NOE%20%C2%B7%20Aportar%20una%20base%20de%20datos&amp;body=Hola%2C%0A%0AMe%20gustar%C3%ADa%20incorporar%20una%20base%20de%20datos%20al%20Proyecto%20NOE.%0A%0ANombre%20y%20apellidos%3A%0ACentro%20/%20instituci%C3%B3n%3A%0ACohorte%20o%20estudio%3A%0AInvestigador/a%20principal%20de%20la%20base%3A%0AN%C3%BAmero%20aproximado%20de%20pacientes%3A%0AFormato%20de%20los%20datos%20%28Excel%2C%20CSV%2C%20RData%2C%20REDCap%2C%20SPSS...%29%3A%0A%C2%BFDispone%20de%20diccionario%20de%20variables%3F%20%28s%C3%AD/no%29%3A%0ATel%C3%A9fono%20de%20contacto%20%28opcional%29%3A%0A%0AComentarios%3A%0A%0AGracias."><b>Aportar una base de datos</b><span>Cuéntanos qué cohorte tienes y en qué formato; te indicamos cómo subirla.</span></a>
+        <a class="ctc" href="mailto:proyectonoe.sueno@gmail.com?subject=NOE%20%C2%B7%20Solicitud%20de%20usuario&amp;body=Hola%2C%0A%0ASolicito%20un%20usuario%20para%20la%20plataforma%20de%20datos%20del%20Proyecto%20NOE.%0A%0ANombre%20y%20apellidos%3A%0ACentro%20/%20instituci%C3%B3n%3A%0ACorreo%20institucional%3A%0ACohorte%20o%20grupo%20al%20que%20pertenezco%3A%0AInvestigador/a%20principal%20de%20mi%20grupo%3A%0AMotivo%20del%20acceso%3A%0A%0AGracias."><b>Solicitar un usuario</b><span>Para entrar en la plataforma y usar el buscador de variables.</span></a>
+        <a class="ctc" href="mailto:proyectonoe.sueno@gmail.com?subject=NOE%20%C2%B7%20Consulta&amp;body=Hola%2C%0A%0ANombre%20y%20apellidos%3A%0ACentro%20/%20instituci%C3%B3n%3A%0A%0AConsulta%3A%0A%0AGracias."><b>Otras consultas</b><span>Dudas sobre el proyecto, colaboraciones o la plataforma.</span></a>
+      </div>
+      <small class="nota">Cada botón abre tu programa de correo con un mensaje preparado. No envíes datos de pacientes por correo:
+         los datos se suben solo a través de la plataforma, siguiendo las instrucciones que te daremos.</small>
+    </div>
+    <div class="der">
+      <a class="btn btn-p" href="https://d-cb671b4430.awsapps.com/start" target="_blank" rel="noopener">Acceso a la plataforma →</a>
+      <small>¿Ya tienes usuario? Entra con tus credenciales y el código del móvil.</small>
+      <div class="correo">Correo de contacto<br><a href="mailto:proyectonoe.sueno@gmail.com">proyectonoe.sueno@gmail.com</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="bibliografia"><div class="cont">
+  <h2>Bibliografía</h2>
+  <ul class="bib">
+    <li>Sánchez-de-la-Torre M, et al. <i>JAMA</i>. 2023.</li>
+    <li>Cohen O, Sánchez-de-la-Torre M, et al. <i>Ann Am Thorac Soc</i>. 2024.</li>
+    <li>Sánchez-de-la-Torre M, et al. <i>Lancet Respir Med</i>. 2013.</li>
+    <li>Martínez-García MA, et al. <i>JAMA</i>. 2012.</li>
+    <li>Barbé F, et al. <i>JAMA</i>. 2012.</li>
+    <li>Marin JM, et al. <i>Lancet</i>. 2005.</li>
+    <li>Marin JM, et al. <i>JAMA</i>. 2012.</li>
+    <li>Heinzer R, et al. <i>Lancet Respir Med</i>. 2015.</li>
+    <li>Sapiña-Beltrán E, et al. <i>Arch Bronconeumol</i>. 2018.</li>
+    <li>Castro-Grattoni AL, et al. <i>Eur Respir J</i>. 2017.</li>
+    <li>Labarca G, et al. <i>Sleep Med Rev</i>. 2021.</li>
+    <li>Sánchez-de-la-Torre M, et al. <i>Expert Rev Precis Med Drug Dev</i>. 2017.</li>
+  </ul>
+</div></section>
+
+<footer><div class="cont">
+  <div><b style="color:#fff;letter-spacing:2px">NOE</b> · Armonización de datos clínicos en apnea del sueño · Red Española de Sueño</div>
+  <div>IDISCAM · Universidad de Castilla-La Mancha · Diciembre de 2026</div>
+</div></footer>
+
+</body>
+</html>
