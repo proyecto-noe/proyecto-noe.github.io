@@ -38,11 +38,6 @@ nav .btn{padding:8px 16px;font-size:14px}
 .hero .sub{font-size:26px;margin:14px 0 18px;color:#e6f5f2;font-weight:300;max-width:720px}
 .hero p{color:#cfe7e2;max-width:660px;font-size:17px;margin:0 0 32px}
 .hero .acc{display:flex;gap:14px;flex-wrap:wrap}
-/* cifras */
-.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-44px;position:relative;z-index:2}
-.cifra{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(18,52,59,.12);text-align:center}
-.cifra b{display:block;font-size:34px;color:var(--ver);line-height:1.1}
-.cifra span{color:var(--gri);font-size:14px}
 /* secciones */
 section{padding:76px 0}
 section.alt{background:var(--fon)}
@@ -86,7 +81,7 @@ footer .cont{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   nav ul{display:none}
   .hero h1{font-size:56px}
   .hero .sub{font-size:21px}
-  .cifras,.r4{grid-template-columns:repeat(2,1fr)}
+  .r4{grid-template-columns:repeat(2,1fr)}
   .r3,.base,.cta{grid-template-columns:1fr}
   .cta{padding:32px}
 }
@@ -111,11 +106,11 @@ footer .cont{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .hero .sub{font-family:Georgia,'Times New Roman',serif;font-size:23px;color:#fff}
 .hero .lema{color:#A1E7DD}
 @media (max-width:900px){.ficha,.r2{grid-template-columns:1fr!important}.cohortes{grid-template-columns:repeat(2,1fr)}.bib{columns:1}}
-.contactos{display:grid;gap:10px;margin:18px 0 14px}
-.ctc{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(161,231,221,.45);border-radius:12px;padding:12px 16px;color:#fff;text-decoration:none;transition:.15s}
-.ctc:hover{background:rgba(255,255,255,.2)}
-.ctc b{display:block;font-size:16px}.ctc b:after{content:" ✉";color:#A1E7DD}
-.ctc span{font-size:14px;color:#d4ebe7}
+.motivos-t{margin:18px 0 8px}.motivos-t a{color:#fff;font-weight:600}
+.motivos{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.motivos li{border-left:3px solid #A1E7DD;padding:4px 0 4px 14px}
+.motivos b{display:block;font-size:16px;color:#fff}
+.motivos span{font-size:14px;color:#d4ebe7}
 .cta .nota{text-align:left;margin-top:4px}
 .correo{margin-top:26px;color:#a9d4cd;font-size:13.5px}
 .correo a{color:#fff;font-weight:600;font-size:16px}
@@ -147,14 +142,6 @@ footer .cont{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></header>
 
-<div class="cont">
-  <div class="cifras">
-    <div class="cifra"><b>10</b><span>cohortes de la Red Española de Sueño</span></div>
-    <div class="cifra"><b>8</b><span>objetivos de investigación</span></div>
-    <div class="cifra"><b>1</b><span>base ya incorporada a la plataforma</span></div>
-    <div class="cifra"><b>100&nbsp;%</b><span>de los datos alojados en España</span></div>
-  </div>
-</div>
 
 <section id="proyecto"><div class="cont">
   <h2>El proyecto</h2>
@@ -256,15 +243,16 @@ footer .cont{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <h2>Contacto</h2>
       <p>¿Eres investigador de una de las cohortes, quieres aportar tus datos o necesitas acceso a la plataforma?
-         Escríbenos y te explicaremos paso a paso cómo preparar y subir los datos de forma segura,
+         Te explicaremos paso a paso cómo preparar y subir los datos de forma segura,
          y te enviaremos tu usuario y la guía del investigador.</p>
-      <div class="contactos">
-        <a class="ctc" href="mailto:proyectonoe.sueno@gmail.com?subject=NOE%20%C2%B7%20Aportar%20una%20base%20de%20datos&amp;body=Hola%2C%0A%0AMe%20gustar%C3%ADa%20incorporar%20una%20base%20de%20datos%20al%20Proyecto%20NOE.%0A%0ANombre%20y%20apellidos%3A%0ACentro%20/%20instituci%C3%B3n%3A%0ACohorte%20o%20estudio%3A%0AInvestigador/a%20principal%20de%20la%20base%3A%0AN%C3%BAmero%20aproximado%20de%20pacientes%3A%0AFormato%20de%20los%20datos%20%28Excel%2C%20CSV%2C%20RData%2C%20REDCap%2C%20SPSS...%29%3A%0A%C2%BFDispone%20de%20diccionario%20de%20variables%3F%20%28s%C3%AD/no%29%3A%0ATel%C3%A9fono%20de%20contacto%20%28opcional%29%3A%0A%0AComentarios%3A%0A%0AGracias."><b>Aportar una base de datos</b><span>Cuéntanos qué cohorte tienes y en qué formato; te indicamos cómo subirla.</span></a>
-        <a class="ctc" href="mailto:proyectonoe.sueno@gmail.com?subject=NOE%20%C2%B7%20Solicitud%20de%20usuario&amp;body=Hola%2C%0A%0ASolicito%20un%20usuario%20para%20la%20plataforma%20de%20datos%20del%20Proyecto%20NOE.%0A%0ANombre%20y%20apellidos%3A%0ACentro%20/%20instituci%C3%B3n%3A%0ACorreo%20institucional%3A%0ACohorte%20o%20grupo%20al%20que%20pertenezco%3A%0AInvestigador/a%20principal%20de%20mi%20grupo%3A%0AMotivo%20del%20acceso%3A%0A%0AGracias."><b>Solicitar un usuario</b><span>Para entrar en la plataforma y usar el buscador de variables.</span></a>
-        <a class="ctc" href="mailto:proyectonoe.sueno@gmail.com?subject=NOE%20%C2%B7%20Consulta&amp;body=Hola%2C%0A%0ANombre%20y%20apellidos%3A%0ACentro%20/%20instituci%C3%B3n%3A%0A%0AConsulta%3A%0A%0AGracias."><b>Otras consultas</b><span>Dudas sobre el proyecto, colaboraciones o la plataforma.</span></a>
-      </div>
-      <small class="nota">Cada botón abre tu programa de correo con un mensaje preparado. No envíes datos de pacientes por correo:
-         los datos se suben solo a través de la plataforma, siguiendo las instrucciones que te daremos.</small>
+      <p class="motivos-t">Escríbenos a <a href="mailto:proyectonoe.sueno@gmail.com">proyectonoe.sueno@gmail.com</a> indicando en el asunto el motivo:</p>
+      <ul class="motivos">
+        <li><b>Aportar una base de datos</b><span>Cuéntanos qué cohorte tienes, el número aproximado de pacientes y el formato de los datos.</span></li>
+        <li><b>Solicitar un usuario</b><span>Indica tu nombre, centro, correo institucional y la cohorte o grupo al que perteneces.</span></li>
+        <li><b>Otras consultas</b><span>Dudas sobre el proyecto, colaboraciones o la plataforma.</span></li>
+      </ul>
+      <small class="nota">No envíes datos de pacientes por correo: los datos se suben solo a través de la plataforma,
+         siguiendo las instrucciones que te daremos.</small>
     </div>
     <div class="der">
       <a class="btn btn-p" href="https://d-cb671b4430.awsapps.com/start" target="_blank" rel="noopener">Acceso a la plataforma →</a>
